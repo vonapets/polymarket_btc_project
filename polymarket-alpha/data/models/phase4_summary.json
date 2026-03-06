@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-03-04T19:20:47.338977",
+  "models": {
+    "Full LGB v3": {
+      "accuracy": 0.5811543912809736,
+      "auc": 0.6016754055061664,
+      "optimal_threshold": 0.65,
+      "trade_rate": 0.024045745564732907,
+      "max_sharpe": 4.10646173868718
+    },
+    "Regime Hybrid": {
+      "accuracy": 0.5601388006451298,
+      "auc": 0.5776054379092062,
+      "optimal_threshold": 0.65,
+      "trade_rate": 0.34392258442891355,
+      "max_sharpe": 1.4093143474368865
+    },
+    "LSTM": {
+      "accuracy": 0.5298372513562387,
+      "auc": 0.5468522693115487,
+      "optimal_threshold": 0.65,
+      "trade_rate": 0.332192952446117,
+      "max_sharpe": 0.6829330049173887
+    },
+    "Meta P4": {
+      "accuracy": 0.5413225160060603,
+      "auc": 0.5608225140073352,
+      "optimal_threshold": 0.62,
+      "trade_rate": 0.010556668784516885,
+      "max_sharpe": 4.0867249330850335
+    }
+  }
+}

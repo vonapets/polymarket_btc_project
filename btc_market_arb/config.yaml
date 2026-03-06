@@ -1,0 +1,252 @@
+# ============================================================
+# BTC Bracket Arbitrage - Master Configuration
+# ============================================================
+# All parameters centralized here. No magic numbers in code.
+# ============================================================
+
+project:
+  name: "btc_bracket_arb"
+  version: "1.0.0"
+  author: "Vlad"
+  description: >
+    Conditional density estimation for Polymarket BTC bracket pricing.
+    PhD-level quantitative research framework.
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_features: "data/features"
+  models: "models"
+  results: "results"
+  figures: "figures"
+
+# -------------------------------------------------------
+# Data Collection Parameters
+# -------------------------------------------------------
+data_collection:
+  binance:
+    base_url: "https://api.binance.com"
+    # Timeframes to collect for BTC/USDT
+    # 1m needed for resolution price; 5m/15m for intraday vol; 
+    # 1h/4h/1d for features
+    btc_timeframes: ["1m", "5m", "15m", "1h", "4h", "1d"]
+    eth_timeframes: ["4h", "1d"]
+    symbol_btc: "BTCUSDT"
+    symbol_eth: "ETHUSDT"
+    # Start dates by timeframe (balance completeness vs storage)
+    start_dates:
+      "1m": "2020-01-01"     # ~260GB compressed - collect on demand per day
+      "5m": "2020-01-01"     # ~52GB compressed
+      "15m": "2019-01-01"    # ~12GB compressed
+      "1h": "2017-08-17"     # Binance listing date
+      "4h": "2017-08-17"
+      "1d": "2017-08-17"
+    rate_limit_ms: 100       # ms between API calls
+    max_candles_per_request: 1000
+
+  binance_futures:
+    base_url: "https://fapi.binance.com"
+    funding_start: "2019-09-10"   # BTC perpetual launch
+    oi_start: "2020-01-01"
+
+  deribit:
+    base_url: "https://www.deribit.com/api/v2"
+    dvol_source: "cryptodatadownload"
+    dvol_url: "https://www.cryptodatadownload.com/cdd/DeriBit_volatility_OHLC_BTC.csv"
+    # Options chain snapshots (daily) - requires Tardis.dev or manual collection
+    options_start: "2019-01-01"
+    currency: "BTC"
+
+  polymarket:
+    clob_url: "https://clob.polymarket.com"
+    gamma_url: "https://gamma-api.polymarket.com"
+    # Price history fidelity (minutes)
+    price_fidelity: 720        # 12-hour resolution
+    bracket_pattern: "bitcoin-price-on"
+
+  cross_asset:
+    symbols:
+      spy: "SPY"
+      dxy: "DX-Y.NYB"
+      gld: "GLD"
+      tlt: "TLT"
+      vix: "^VIX"
+      qqq: "QQQ"
+    start_date: "2017-01-01"
+
+  onchain:
+    coinmetrics_base: "https://community-api.coinmetrics.io/v4"
+    asset: "btc"
+    # Key metrics to collect
+    metrics:
+      - "AdrActCnt"          # Active addresses
+      - "TxCnt"              # Transaction count
+      - "TxTfrCnt"           # Transfer count
+      - "HashRate"           # Network hashrate
+      - "FeeTotNtv"          # Total fees (native)
+      - "FlowInExNtv"        # Exchange inflows
+      - "FlowOutExNtv"       # Exchange outflows
+      - "CapMVRVCur"         # MVRV ratio
+      - "SplyExNtv"          # Supply on exchanges
+      - "IssTotNtv"          # Issuance
+      - "ReferenceRateUSD"   # Reference price
+    start_date: "2017-01-01"
+
+  macro:
+    fred_series:
+      - "DFEDTARU"           # Fed funds target rate (upper)
+      - "CPIAUCSL"           # CPI urban consumers
+      - "UNRATE"             # Unemployment rate
+    fomc_url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+
+# -------------------------------------------------------
+# Data Processing Parameters
+# -------------------------------------------------------
+data_processing:
+  # Realized volatility computation
+  realized_vol:
+    # Intraday sampling frequency for RV
+    rv_frequency: "5min"       # 5-min returns (standard in literature)
+    rv_frequency_robustness: ["1min", "5min", "15min"]  # For signature plots
+    # HAR-RV horizons (Corsi 2009)
+    har_horizons:
+      daily: 1
+      weekly: 5
+      monthly: 22
+    # Jump detection threshold (Barndorff-Nielsen & Shephard 2004)
+    jump_alpha: 0.999          # 99.9% significance for jump test
+    # Semivariance (Patton & Sheppard 2015)
+    compute_semivariance: true
+
+  # Temporal alignment
+  alignment:
+    # Master timezone: all data aligned to UTC
+    timezone: "UTC"
+    # Resolution time for Polymarket BTC brackets
+    resolution_time: "16:00:00"  # 12:00 PM ET = 16:00 UTC (EST)
+    resolution_time_dst: "16:00:00"  # 12:00 PM ET = 16:00 UTC (EDT: use 16:00 for simplicity)
+    # Cross-asset alignment: use most recent close before crypto timestamp
+    tradfi_close_utc: "21:00:00"  # 4:00 PM ET = 21:00 UTC
+
+  # Feature engineering
+  features:
+    # Rolling window sizes (in days)
+    windows: [5, 10, 21, 42, 63]
+    # Momentum lookbacks
+    momentum_periods: [1, 5, 10, 21]
+    # Cross-asset correlation window
+    correlation_window: 21
+    # Regime detection
+    regime_method: "hmm"  # Hidden Markov Model
+    n_regimes: 3          # Low, medium, high volatility
+
+# -------------------------------------------------------
+# Bracket Pricing Parameters
+# -------------------------------------------------------
+bracket_pricing:
+  # Bracket structure
+  typical_bracket_width: 2000   # $2,000 (observed in 2025 data)
+  typical_n_brackets: 7         # 5 interior + 2 tails (varies)
+  
+  # Risk-neutral density extraction
+  breeden_litzenberger:
+    # Volatility surface interpolation
+    iv_interpolation: "cubic_spline"
+    # Strike range for density (fraction of spot)
+    strike_range_pct: [0.5, 1.5]  # 50% to 150% of spot
+    # Number of interpolation points
+    n_strikes: 500
+    # Smoothing parameter for IV surface
+    smoothing_lambda: 0.01
+
+  # Parametric density models
+  parametric:
+    distributions:
+      - "normal"
+      - "student_t"
+      - "nig"              # Normal-Inverse Gaussian
+      - "mixture_normal"   # 2-component Gaussian mixture
+    # For log-returns: S_T = S_t · exp(r), r ~ Distribution
+    use_log_returns: true
+
+  # Market microstructure model (calibrated from 2025 data)
+  microstructure:
+    # Polymarket-specific transaction costs
+    winner_fee_pct: 2.0         # 2% fee on winning positions
+    estimated_spread_pct: 2.0   # ~2c on $1.00 contracts
+    slippage_model: "sqrt_impact"  # sqrt(order_size/liquidity)
+
+# -------------------------------------------------------
+# Model Parameters
+# -------------------------------------------------------
+models:
+  har_rv:
+    # HAR-RV variants to test
+    variants: ["HAR", "HAR-J", "HAR-RS", "HAR-RSJ"]
+    # Estimation window (days)
+    min_train_days: 365
+    # Forecast horizons
+    horizons: [1]  # 1-day ahead (matches bracket resolution)
+
+  lgbm_quantile:
+    # Quantile levels for CDF reconstruction
+    quantiles: [0.01, 0.025, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30,
+                0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70,
+                0.75, 0.80, 0.85, 0.90, 0.95, 0.975, 0.99]
+    # Optuna tuning
+    n_optuna_trials: 200
+    optuna_metric: "crps"
+    # LightGBM defaults (overridden by Optuna)
+    lgbm_params:
+      n_estimators: 1000
+      learning_rate: 0.05
+      max_depth: 6
+      num_leaves: 31
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+
+  ensemble:
+    # Weighting method
+    method: "crps_weighted"  # Rolling CRPS-based weights
+    weight_window: 30        # Last 30 days out-of-sample
+
+# -------------------------------------------------------
+# Backtesting Parameters
+# -------------------------------------------------------
+backtesting:
+  walk_forward:
+    # Initial training window
+    initial_train_days: 730    # 2 years
+    # Validation window (for threshold tuning)
+    validation_days: 90
+    # Test window (true out-of-sample)
+    test_days: 1
+    # Purge gap (avoid leakage from overlapping windows)
+    purge_days: 5
+    # Step size
+    step_days: 1
+    # Retrain frequency
+    retrain_every_days: 30
+
+  strategy:
+    # Minimum edge to trade (model_prob - market_prob)
+    min_edge_pct: 3.0         # 3 percentage points
+    # Position sizing
+    sizing_method: "half_kelly"
+    max_position_per_bracket_pct: 5.0   # 5% of bankroll
+    max_total_exposure_pct: 25.0        # 25% of bankroll
+    initial_bankroll: 10000             # $10,000
+    # Minimum market liquidity to trade
+    min_liquidity_usd: 500
+
+  # Statistical significance requirements
+  significance:
+    min_trades: 500
+    confidence_level: 0.95
+    bootstrap_samples: 10000
+    # Tests to run
+    tests: ["binomial", "bootstrap_sharpe", "diebold_mariano", 
+            "model_confidence_set", "calibration_test"]

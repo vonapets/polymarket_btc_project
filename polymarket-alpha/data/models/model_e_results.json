@@ -1,0 +1,117 @@
+{
+  "model": "E_monthly_target",
+  "timestamp": "2026-03-04T22:55:05.361057",
+  "n_markets": 317,
+  "mean_lr_brier": 0.271761769401721,
+  "mean_lgb_brier": 0.18869708459300674,
+  "mean_lr_auc": 0.7565527827292534,
+  "mean_lgb_auc": 0.6799270482603815,
+  "mean_bs_brier": 0.2858813936602829,
+  "naive_brier": 0.18710505627481616,
+  "fold_results": [
+    {
+      "fold": 1,
+      "lr_brier": 0.31369957074737703,
+      "lgb_brier": 0.21515147884287672,
+      "lr_auc": 0.5644444444444444,
+      "lgb_auc": 0.6496296296296296,
+      "bs_brier": 0.2761360187667164
+    },
+    {
+      "fold": 2,
+      "lr_brier": 0.1948948348619145,
+      "lgb_brier": 0.2001047476792608,
+      "lr_auc": 0.8750000000000001,
+      "lgb_auc": 0.7083333333333334,
+      "bs_brier": 0.296428518996755
+    },
+    {
+      "fold": 3,
+      "lr_brier": 0.3066909025958714,
+      "lgb_brier": 0.15083502725688272,
+      "lr_auc": 0.8302139037433155,
+      "lgb_auc": 0.6818181818181818,
+      "bs_brier": 0.2850796432173774
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "vol_annual",
+      "importance": 14
+    },
+    {
+      "feature": "dte",
+      "importance": 12
+    },
+    {
+      "feature": "moneyness",
+      "importance": 6
+    },
+    {
+      "feature": "bs_touch_prob_5d",
+      "importance": 5
+    },
+    {
+      "feature": "return_5d",
+      "importance": 4
+    },
+    {
+      "feature": "return_20d",
+      "importance": 3
+    },
+    {
+      "feature": "return_1d",
+      "importance": 2
+    },
+    {
+      "feature": "taker_buy_ratio_1d",
+      "importance": 2
+    },
+    {
+      "feature": "log_dte",
+      "importance": 1
+    },
+    {
+      "feature": "bs_touch_prob",
+      "importance": 1
+    }
+  ],
+  "honest_validation": {
+    "model_name": "Model E (Monthly)",
+    "n_total": 317,
+    "n_with_vwap": 121,
+    "metrics": {
+      "n_trades": 109,
+      "n_buy_yes": 69,
+      "n_buy_no": 40,
+      "net_pnl": -0.635753447586387,
+      "mean_pnl_per_trade": -0.0058326004365723575,
+      "std_pnl": 0.4233251833944456,
+      "sharpe": -0.013778061559682033,
+      "win_rate": 0.27522935779816515,
+      "mean_edge": 0.04396059472208119,
+      "mean_expected_profit": 0.20365401417802612,
+      "sharpe_warning": "True"
+    },
+    "ci": {
+      "sharpe_lo": NaN,
+      "sharpe_hi": NaN,
+      "edge_lo": NaN,
+      "edge_hi": NaN,
+      "pnl_lo": NaN,
+      "pnl_hi": NaN,
+      "n_trades": 109,
+      "warning": "WARNING: Only 109 trades (< 200). Sharpe CI is unreliable."
+    },
+    "gates": {
+      "edge_positive_after_costs": false,
+      "sharpe_ge200_trades": false,
+      "ci_excludes_zero": false
+    },
+    "leakage_check": {
+      "min_time": "2023-01-05 09:45:39+00:00",
+      "max_time": "2026-01-12 07:20:46+00:00",
+      "n_periods": 121
+    }
+  }
+}

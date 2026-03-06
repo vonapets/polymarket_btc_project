@@ -1,0 +1,127 @@
+{
+  "model": "C_daily_level",
+  "timestamp": "2026-03-04T22:54:59.585234",
+  "n_markets": 3382,
+  "mean_lr_brier": 0.10833324831636446,
+  "mean_lgb_brier": 0.11366845828939698,
+  "mean_lr_auc": 0.9361014519776469,
+  "mean_lgb_auc": 0.9165684582672308,
+  "naive_brier": 0.24963061478638957,
+  "fold_results": [
+    {
+      "fold": 1,
+      "lr_brier": 0.1456773855696204,
+      "lgb_brier": 0.13242356588405058,
+      "lr_auc": 0.9044106463878326,
+      "lgb_auc": 0.8925221799746514
+    },
+    {
+      "fold": 2,
+      "lr_brier": 0.1151144214153687,
+      "lgb_brier": 0.13192721828414816,
+      "lr_auc": 0.9435385086510489,
+      "lgb_auc": 0.9151036084315827
+    },
+    {
+      "fold": 3,
+      "lr_brier": 0.1472508939856586,
+      "lgb_brier": 0.1690118895443394,
+      "lr_auc": 0.8871364143103273,
+      "lgb_auc": 0.8363484341745211
+    },
+    {
+      "fold": 4,
+      "lr_brier": 0.08771848340158718,
+      "lgb_brier": 0.09114747178771573,
+      "lr_auc": 0.9601992075123487,
+      "lgb_auc": 0.9570781088856322
+    },
+    {
+      "fold": 5,
+      "lr_brier": 0.04590505720958742,
+      "lgb_brier": 0.04383214594673101,
+      "lr_auc": 0.9852224830266778,
+      "lgb_auc": 0.981789959869766
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "hl_range_1d",
+      "importance": 189
+    },
+    {
+      "feature": "taker_buy_ratio_1d",
+      "importance": 164
+    },
+    {
+      "feature": "return_1d",
+      "importance": 143
+    },
+    {
+      "feature": "moneyness_div_rv_20d",
+      "importance": 139
+    },
+    {
+      "feature": "volume_ratio",
+      "importance": 135
+    },
+    {
+      "feature": "moneyness_div_rv_5d",
+      "importance": 129
+    },
+    {
+      "feature": "return_20d",
+      "importance": 128
+    },
+    {
+      "feature": "return_5d",
+      "importance": 100
+    },
+    {
+      "feature": "rv_5d",
+      "importance": 59
+    },
+    {
+      "feature": "moneyness_div_rv_60d",
+      "importance": 47
+    }
+  ],
+  "honest_validation": {
+    "model_name": "Model C (Daily Level)",
+    "n_total": 3382,
+    "n_with_vwap": 1348,
+    "metrics": {
+      "n_trades": 1224,
+      "n_buy_yes": 562,
+      "n_buy_no": 662,
+      "net_pnl": -49.454909184240684,
+      "mean_pnl_per_trade": -0.04040433756882409,
+      "std_pnl": 0.2998703147874922,
+      "sharpe": -0.1347393709092454,
+      "win_rate": 0.1388888888888889,
+      "mean_edge": -0.028026440576025758,
+      "mean_expected_profit": 0.2858665820381795,
+      "sharpe_warning": "False"
+    },
+    "ci": {
+      "sharpe_lo": -0.19587460056317074,
+      "sharpe_hi": -0.078134702939602,
+      "edge_lo": -0.04818000399212016,
+      "edge_hi": -0.008217194637213312,
+      "pnl_lo": -0.056411631029204636,
+      "pnl_hi": -0.024221849742640137,
+      "n_trades": 1224,
+      "warning": null
+    },
+    "gates": {
+      "edge_positive_after_costs": false,
+      "sharpe_ge200_trades": true,
+      "ci_excludes_zero": true
+    },
+    "leakage_check": {
+      "min_time": "2023-04-12 21:04:56+00:00",
+      "max_time": "2026-01-12 19:28:35+00:00",
+      "n_periods": 1348
+    }
+  }
+}

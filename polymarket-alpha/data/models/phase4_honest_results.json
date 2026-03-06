@@ -1,0 +1,38 @@
+{
+  "model_name": "Phase 4 (Full LGB v3)",
+  "n_total": 324,
+  "n_with_vwap": 212,
+  "metrics": {
+    "n_trades": 10,
+    "n_buy_yes": 6,
+    "n_buy_no": 4,
+    "net_pnl": 1.7882962687607764,
+    "mean_pnl_per_trade": 0.17882962687607765,
+    "std_pnl": 0.5567549243032737,
+    "sharpe": 0.32119990155428996,
+    "win_rate": 0.5,
+    "mean_edge": 0.05071624584350014,
+    "mean_expected_profit": 0.17882962687607762,
+    "sharpe_warning": "True"
+  },
+  "ci": {
+    "sharpe_lo": NaN,
+    "sharpe_hi": NaN,
+    "edge_lo": NaN,
+    "edge_hi": NaN,
+    "pnl_lo": NaN,
+    "pnl_hi": NaN,
+    "n_trades": 10,
+    "warning": "WARNING: Only 10 trades (< 200). Sharpe CI is unreliable."
+  },
+  "gates": {
+    "edge_positive_after_costs": true,
+    "sharpe_ge200_trades": false,
+    "ci_excludes_zero": false
+  },
+  "leakage_check": {
+    "min_time": "2025-03-14 06:26:25+00:00",
+    "max_time": "2026-01-12 19:02:53+00:00",
+    "n_periods": 212
+  }
+}

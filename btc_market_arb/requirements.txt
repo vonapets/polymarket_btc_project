@@ -1,0 +1,55 @@
+# ============================================================
+# BTC Bracket Arbitrage - Python Dependencies
+# Install: pip install -r requirements.txt
+# Recommended: use conda environment or virtualenv
+# ============================================================
+
+# --- Core Scientific Stack ---
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+statsmodels>=0.14.0
+
+# --- Machine Learning ---
+lightgbm>=4.0.0
+scikit-learn>=1.3.0
+optuna>=3.3.0              # Hyperparameter optimization
+
+# --- Visualization ---
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0             # Interactive plots
+
+# --- Data Collection ---
+requests>=2.31.0
+aiohttp>=3.9.0             # Async HTTP for parallel downloads
+websockets>=12.0           # Binance/Polymarket WebSocket
+python-binance>=1.0.19     # Binance REST API wrapper
+yfinance>=0.2.28           # Yahoo Finance (SPY, DXY, etc.)
+fredapi>=0.5.1             # FRED API (FOMC dates, macro)
+
+# --- Data Processing ---
+pyarrow>=13.0.0            # Parquet I/O (efficient storage)
+fastparquet>=2023.7.0      # Alternative parquet engine
+
+# --- Financial / Quantitative ---
+arch>=6.1.0                # GARCH family models
+py_vollib>=1.0.1           # Black-Scholes, implied vol
+ruptures>=1.1.8            # Change-point detection (regime)
+
+# --- Utilities ---
+pyyaml>=6.0                # Config file parsing
+tqdm>=4.65.0               # Progress bars
+python-dateutil>=2.8.0     # Date parsing
+pytz>=2023.3               # Timezone handling
+joblib>=1.3.0              # Parallel processing
+loguru>=0.7.0              # Structured logging
+
+# --- Jupyter (development) ---
+jupyter>=1.0.0
+ipykernel>=6.25.0
+nbformat>=5.9.0
+
+# --- Testing ---
+pytest>=7.4.0
+pytest-cov>=4.1.0

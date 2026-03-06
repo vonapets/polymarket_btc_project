@@ -1,0 +1,127 @@
+{
+  "model": "D_range",
+  "timestamp": "2026-03-04T22:55:02.733807",
+  "n_markets": 2439,
+  "mean_lr_brier": 0.17428804921693947,
+  "mean_lgb_brier": 0.10074529609153819,
+  "mean_lr_auc": 0.7497237287904621,
+  "mean_lgb_auc": 0.6934781323964502,
+  "naive_brier": 0.10098943957869262,
+  "fold_results": [
+    {
+      "fold": 1,
+      "lr_brier": 0.20970418276662348,
+      "lgb_brier": 0.11077810980104053,
+      "lr_auc": 0.6184269662921348,
+      "lgb_auc": 0.5772191011235955
+    },
+    {
+      "fold": 2,
+      "lr_brier": 0.18380715829963026,
+      "lgb_brier": 0.12231615473278395,
+      "lr_auc": 0.730286288297338,
+      "lgb_auc": 0.7032898041185334
+    },
+    {
+      "fold": 3,
+      "lr_brier": 0.1759120948092261,
+      "lgb_brier": 0.09875106637411671,
+      "lr_auc": 0.6669387242591662,
+      "lgb_auc": 0.4776494224008036
+    },
+    {
+      "fold": 4,
+      "lr_brier": 0.1438204002220766,
+      "lgb_brier": 0.08041186731353298,
+      "lr_auc": 0.8490535380615809,
+      "lgb_auc": 0.8413356080916403
+    },
+    {
+      "fold": 5,
+      "lr_brier": 0.158196409987141,
+      "lgb_brier": 0.09146928223621675,
+      "lr_auc": 0.883913127042091,
+      "lgb_auc": 0.8678967262476776
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "lower_moneyness",
+      "importance": 4
+    },
+    {
+      "feature": "range_width_pct",
+      "importance": 4
+    },
+    {
+      "feature": "center_mono_div_rv_5d",
+      "importance": 4
+    },
+    {
+      "feature": "center_mono_div_rv_20d",
+      "importance": 3
+    },
+    {
+      "feature": "abs_center_mono",
+      "importance": 3
+    },
+    {
+      "feature": "hl_range_1d",
+      "importance": 2
+    },
+    {
+      "feature": "range_width_norm",
+      "importance": 2
+    },
+    {
+      "feature": "range_width_div_rv_5d",
+      "importance": 2
+    },
+    {
+      "feature": "return_20d",
+      "importance": 2
+    },
+    {
+      "feature": "range_width_div_rv_20d",
+      "importance": 1
+    }
+  ],
+  "honest_validation": {
+    "model_name": "Model D (Range)",
+    "n_total": 2439,
+    "n_with_vwap": 920,
+    "metrics": {
+      "n_trades": 786,
+      "n_buy_yes": 558,
+      "n_buy_no": 228,
+      "net_pnl": -12.30632495399717,
+      "mean_pnl_per_trade": -0.015656901977095634,
+      "std_pnl": 0.342811638489306,
+      "sharpe": -0.04567202574011807,
+      "win_rate": 0.23791348600508905,
+      "mean_edge": 0.11665760696884132,
+      "mean_expected_profit": 0.24974193211507373,
+      "sharpe_warning": "False"
+    },
+    "ci": {
+      "sharpe_lo": -0.12455863962042384,
+      "sharpe_hi": 0.026970371194244315,
+      "edge_lo": 0.0964237070097791,
+      "edge_hi": 0.13536437637626325,
+      "pnl_lo": -0.04089798621826875,
+      "pnl_hi": 0.00934227271850728,
+      "n_trades": 786,
+      "warning": null
+    },
+    "gates": {
+      "edge_positive_after_costs": false,
+      "sharpe_ge200_trades": true,
+      "ci_excludes_zero": false
+    },
+    "leakage_check": {
+      "min_time": "2025-02-14 21:28:50+00:00",
+      "max_time": "2026-01-12 20:31:19+00:00",
+      "n_periods": 920
+    }
+  }
+}

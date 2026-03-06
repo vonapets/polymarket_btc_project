@@ -1,0 +1,47 @@
+# Raw data — too large for GitHub
+trades.csv
+orderFilled.csv
+markets.csv
+
+# Database
+*.duckdb
+*.duckdb.wal
+
+# Large intermediate feature matrix (65MB)
+polymarket-alpha/data/features/btc_features_5m.parquet
+
+# Raw collected data
+btc_market_arb/data/raw/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

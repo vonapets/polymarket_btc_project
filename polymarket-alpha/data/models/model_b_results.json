@@ -1,0 +1,122 @@
+{
+  "model": "B_daily_direction",
+  "timestamp": "2026-03-04T20:28:13.370228",
+  "n_trading_days": 308,
+  "mean_lgb_acc": 0.6470588235294118,
+  "mean_lr_acc": 0.6274509803921569,
+  "mean_lgb_auc": 0.6857310148863566,
+  "mean_lr_auc": 0.6798525314915507,
+  "lgb_sharpe": {
+    "sharpe": 11.636315383893862,
+    "thresh": 0.56,
+    "acc": 0.8444444444444444,
+    "trade_pct": 0.24324324324324326,
+    "ev": 0.01333541292886112
+  },
+  "lr_sharpe": {
+    "sharpe": 8.28566957074145,
+    "thresh": 0.6,
+    "acc": 0.7368421052631579,
+    "trade_pct": 0.7189189189189189,
+    "ev": 0.0073934352594038945
+  },
+  "fold_results": [
+    {
+      "fold": 1,
+      "lgb_acc": 0.5294117647058824,
+      "lr_acc": 0.5098039215686274,
+      "lgb_auc": 0.5,
+      "lr_auc": 0.5277777777777778
+    },
+    {
+      "fold": 2,
+      "lgb_acc": 0.6666666666666666,
+      "lr_acc": 0.5490196078431373,
+      "lgb_auc": 0.6338709677419355,
+      "lr_auc": 0.6370967741935484
+    },
+    {
+      "fold": 3,
+      "lgb_acc": 0.5490196078431373,
+      "lr_acc": 0.5882352941176471,
+      "lgb_auc": 0.6513975155279503,
+      "lr_auc": 0.6288819875776397
+    },
+    {
+      "fold": 4,
+      "lgb_acc": 0.7647058823529411,
+      "lr_acc": 0.7058823529411765,
+      "lgb_auc": 0.811128526645768,
+      "lr_auc": 0.810344827586207
+    },
+    {
+      "fold": 5,
+      "lgb_acc": 0.7254901960784313,
+      "lr_acc": 0.7843137254901961,
+      "lgb_auc": 0.8322580645161292,
+      "lr_auc": 0.7951612903225806
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "funding_rate_daily",
+      "importance": 8
+    },
+    {
+      "feature": "return_zscore_20",
+      "importance": 6
+    },
+    {
+      "feature": "return_1d",
+      "importance": 6
+    },
+    {
+      "feature": "rsi_14",
+      "importance": 4
+    },
+    {
+      "feature": "hl_range_1d",
+      "importance": 3
+    },
+    {
+      "feature": "momentum_5_20",
+      "importance": 3
+    },
+    {
+      "feature": "vol_regime",
+      "importance": 3
+    },
+    {
+      "feature": "taker_buy_ratio_1d",
+      "importance": 2
+    },
+    {
+      "feature": "return_5d",
+      "importance": 2
+    },
+    {
+      "feature": "return_20d",
+      "importance": 2
+    },
+    {
+      "feature": "rsi_28",
+      "importance": 2
+    },
+    {
+      "feature": "rv_5d",
+      "importance": 1
+    },
+    {
+      "feature": "rv_20d",
+      "importance": 1
+    },
+    {
+      "feature": "rv_60d",
+      "importance": 1
+    },
+    {
+      "feature": "bb_pctb_20",
+      "importance": 0
+    }
+  ]
+}
